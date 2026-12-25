@@ -16,16 +16,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <style>
-    :root {
-      --black: #100f0e;
-      --panel: #191715;
-      --wine: #651e27;
-      --red: #9d3438;
-      --gold: #b89a62;
-      --cream: #e5d9c5;
-      --muted: #9c9285;
-      --line: rgba(184,154,98,.25);
-    }
+   
+:root {
+  --black: #100f0e;
+  --panel: #191715;
+  --wine: #92701f;
+  --red: #d6b34f;
+  --gold: #d6b34f;
+  --cream: #eee3ca;
+  --muted: #aaa18e;
+  --line: rgba(214,179,79,.30);
+}
+
 
     * {
       box-sizing: border-box;
@@ -60,9 +62,9 @@
     }
 
     .snake-container {
-  width: 230px;
+  width: 145px;
   max-width: 75%;
-  margin: 20px auto 15px;
+  margin: 18px auto 12px;
   position: relative;
   animation: snakeReveal 1.4s ease both;
 }
@@ -71,7 +73,7 @@
   width: 100%;
   height: auto;
   display: block;
-  filter: drop-shadow(0 0 15px rgba(184,154,98,.22));
+  filter: drop-shadow(0 0 10px rgba(212,174,75,.16));
 }
 
 @keyframes snakeReveal {
@@ -98,9 +100,9 @@
     }
 
     h1 span {
-      color: var(--red);
-      display: block;
-    }
+  color: var(--gold);
+  display: block;
+}
 
     .subtitle {
       color: var(--muted);
@@ -295,13 +297,13 @@ button:hover {
     }
 
     .email-hint {
-      color: #b66a68;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 19px;
-      font-style: italic;
-      margin: 10px 0 5px;
-      line-height: 1.4;
-    }
+  color: var(--gold);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+  font-style: italic;
+  margin: 10px 0 5px;
+  line-height: 1.4;
+}
 
     .privacy {
       color: #81796e;
@@ -310,25 +312,26 @@ button:hover {
       margin-top: 12px;
     }
 
-    button {
-      width: 100%;
-      margin-top: 30px;
-      padding: 18px 12px;
-      background: var(--wine);
-      color: #f1e5d3;
-      border: 1px solid #a15b57;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 3px;
-      cursor: pointer;
-      transition: .3s;
-    }
+  button {
+  width: 100%;
+  margin-top: 30px;
+  padding: 18px 12px;
+  background: #806019;
+  color: #fff0c7;
+  border: 1px solid var(--gold);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: .3s;
+}
 
-    button:hover {
-      background: #8b2932;
-      letter-spacing: 4px;
-    }
+button:hover {
+  background: #a17b24;
+  letter-spacing: 4px;
+  box-shadow: 0 0 25px rgba(214,179,79,.22);
+}
 
     button:disabled {
       opacity: .6;
@@ -374,9 +377,9 @@ button:hover {
     }
 
     .x-link:hover {
-      background: var(--wine);
-      color: white;
-    }
+  background: #92701f;
+  color: #fff0c7;
+}
 
     footer {
       border-top: 1px solid var(--line);
@@ -417,29 +420,33 @@ button:hover {
     }
 
     .bottom-symbol {
-      color: var(--red);
-      font-size: 23px;
-      margin-top: 15px;
-    }
+  color: var(--gold);
+  font-size: 23px;
+  margin-top: 15px;
+}
 
     @media (max-width: 600px) {
-      header {
-        padding-top: 35px;
-      }
+  header {
+    padding-top: 35px;
+  }
 
-      .topline {
-        font-size: 8px;
-        letter-spacing: 2px;
-      }
+  .topline {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
 
-      .manifesto {
-        font-size: 19px;
-      }
+  .manifesto {
+    font-size: 19px;
+  }
 
-      .form-title {
-        font-size: 29px;
-      }
-    }
+  .form-title {
+    font-size: 29px;
+  }
+
+  .snake-container {
+    width: 120px;
+  }
+}
   </style>
 </head>
 
