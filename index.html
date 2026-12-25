@@ -61,31 +61,9 @@
       text-transform: uppercase;
     }
 
-    .snake-container {
-  width: 85px;
-  max-width: 75%;
-  margin: 12px auto 8px;
-  position: relative;
-  animation: snakeReveal 1.4s ease both;
-}
+    
 
-.snake-image {
-  width: 100%;
-  height: auto;
-  display: block;
-  filter: drop-shadow(0 0 7px rgba(214,179,79,.12));
-}
 
-@keyframes snakeReveal {
-  from {
-    opacity: 0;
-    transform: translateY(15px) scale(.94);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
 
     h1, h2, .quote {
       font-family: 'Cormorant Garamond', serif;
@@ -141,11 +119,11 @@
 
     .manifesto {
       text-align: center;
-      max-width: 300px;
-      margin: 0 auto 45px;
+      max-width: 520px;
+      margin: 0 auto 35px;
       color: #c2b6a5;
       font-family: 'Cormorant Garamond', serif;
-      font-size: 10px;
+      font-size: 15px;
       line-height: 1.6;
     }
 
@@ -425,28 +403,81 @@ button:hover {
   margin-top: 15px;
 }
 
-    @media (max-width: 600px) {
+   
+@media (max-width: 600px) {
+
   header {
-    padding-top: 35px;
+    padding-top: 25px;
+    padding-bottom: 15px;
   }
 
   .topline {
+    font-size: 7px;
+    letter-spacing: 1.5px;
+  }
+
+  h1 {
+    font-size: 39px;
+    line-height: 1;
+    letter-spacing: 1px;
+  }
+
+  .subtitle {
     font-size: 8px;
-    letter-spacing: 2px;
+    letter-spacing: 1px;
+    margin-top: 14px;
+  }
+
+  .motto {
+    font-size: 16px;
+    margin-top: 12px;
   }
 
   .manifesto {
-    font-size: 19px;
+    font-size: 12px;
+    line-height: 1.5;
+    max-width: 60%;
+    margin-bottom: 25px;
   }
 
   .form-title {
-    font-size: 29px;
+    font-size: 26px;
   }
 
-  .snake-container {
-    width: 70px;
+  .form-description {
+    font-size: 10px;
+    margin-bottom: 22px;
+  }
+
+  .email-hint {
+    font-size: 16px;
+  }
+
+  .privacy {
+    font-size: 9px;
+  }
+
+  .x-section h2 {
+    font-size: 25px;
+  }
+
+  .x-section p {
+    font-size: 10px;
+  }
+
+  .quote {
+    font-size: 19px;
+  }
+
+  .author {
+    font-size: 9px;
+  }
+
+  .form-panel {
+    padding: 22px 17px;
   }
 }
+
   </style>
 </head>
 
@@ -459,10 +490,7 @@ button:hover {
         Departamento de descontento y otras insolencias
       </div>
 
-      <img
-  src="download.png"
-  class="snake-image"
-  alt="Cascabel: símbolo de independencia y resistencia">
+      
 
       <h1>
         Central de
@@ -483,19 +511,19 @@ button:hover {
       <p class="manifesto">
        
 <p class="manifesto">
-  No vinimos a pedir permiso. Vinimos a incomodar.
+  No vine a pedir permiso. Vine a incomodar.
 
   <br><br>
 
-  Creemos en la libertad individual, en el derecho
+  Creo en la libertad individual, en el derecho
   a disponer de lo propio y en la dignidad de quienes
   se niegan a obedecer por simple costumbre.
 
   <br><br>
 
   Ninguna autoridad es infalible. Ningún poder
-  debería ser ilimitado. Y ninguna persona necesita
-  justificar su deseo de vivir sin tutelas.
+  debería ser ilimitado. Y nadie necesita justificar
+  su deseo de vivir sin tutelas.
 
   <br><br>
 
@@ -518,7 +546,7 @@ button:hover {
 
       <p class="form-description">
         ¿Qué te anda molestando?<br>
-        ¿Tenés algo que decirme? Este es tu momento.
+        Este es tu momento.
       </p>
 
       <form id="complaint-form"
@@ -543,7 +571,7 @@ button:hover {
 
         <p class="email-hint">
           Dejá tu correo si no sos un cagón.
-          Capaz hasta me dan ganas de contestarte.
+          *Broma (usá este campo si esperás una respuesta).
         </p>
 
         <input
@@ -555,8 +583,7 @@ button:hover {
         <p class="privacy">
           Podés mantenerte en el anonimato.
           No hace falta que dejes tu nombre ni tu correo.
-          El servicio que procesa el formulario puede
-          recopilar datos técnicos de la conexión.
+          
         </p>
 
         <input type="hidden" name="_subject"
@@ -578,7 +605,7 @@ button:hover {
 
       <div class="ornament">✦</div>
 
-      <h2>¿Querés encontrarme?</h2>
+      <h2>X.com</h2>
 
       <p>
         Las puertas de esta institución están abiertas.
@@ -591,7 +618,7 @@ button:hover {
         href="https://x.com/truebarbaric"
         target="_blank"
         rel="noopener noreferrer">
-        SEGUIME EN X ↗
+        SEGUIME ↗
       </a>
 
     </section>
