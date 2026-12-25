@@ -1,0 +1,588 @@
+
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100f0e">
+
+  <title>Central de Reclamos Bárbaros</title>
+
+  <meta name="description" content="Un espacio para los inconformes, los insolentes y los que todavía se atreven a pensar por cuenta propia.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --black: #100f0e;
+      --panel: #191715;
+      --wine: #651e27;
+      --red: #9d3438;
+      --gold: #b89a62;
+      --cream: #e5d9c5;
+      --muted: #9c9285;
+      --line: rgba(184,154,98,.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse at 50% 15%, #30201d 0%, transparent 48%),
+        var(--black);
+      color: var(--cream);
+      font-family: 'Montserrat', sans-serif;
+      min-height: 100vh;
+    }
+
+    .page {
+      width: min(900px, 92%);
+      margin: auto;
+    }
+
+    header {
+      text-align: center;
+      padding: 45px 0 25px;
+    }
+
+    .topline {
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    .snake {
+      width: 115px;
+      height: 115px;
+      margin: 25px auto 15px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      font-size: 66px;
+      background: rgba(0,0,0,.18);
+      filter: grayscale(1) sepia(1) saturate(2) hue-rotate(350deg);
+    }
+
+    h1, h2, .quote {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    h1 {
+      font-size: clamp(37px, 8vw, 72px);
+      line-height: .95;
+      letter-spacing: 2px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    h1 span {
+      color: var(--red);
+      display: block;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 2px;
+      line-height: 2;
+      margin-top: 22px;
+      text-transform: uppercase;
+    }
+
+    .motto {
+      color: var(--gold);
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 20px;
+      margin-top: 18px;
+    }
+
+    .ornament {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin: 35px 0;
+      color: var(--gold);
+      font-size: 13px;
+      letter-spacing: 3px;
+    }
+
+    .ornament::before,
+    .ornament::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .manifesto {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 45px;
+      color: #c2b6a5;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px;
+      line-height: 1.6;
+    }
+
+    .manifesto strong {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .form-panel {
+      background: linear-gradient(145deg, #211c19, #151311);
+      border: 1px solid var(--line);
+      padding: clamp(22px, 5vw, 48px);
+      box-shadow: 0 20px 70px rgba(0,0,0,.3);
+    }
+
+    .form-title {
+      text-align: center;
+      font-size: 34px;
+      margin-bottom: 8px;
+    }
+
+    .form-description {
+      text-align: center;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.8;
+      margin-bottom: 35px;
+    }
+
+    label {
+      display: block;
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: 2px;
+      margin: 22px 0 10px;
+      text-transform: uppercase;
+    }
+
+    input, textarea {
+      display: block;
+      width: 100%;
+      background: #100f0e;
+      border: 1px solid #45372e;
+      color: var(--cream);
+      padding: 16px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      outline: none;
+      transition: border .2s;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--gold);
+    }
+
+    textarea {
+      min-height: 165px;
+      resize: vertical;
+      line-height: 1.7;
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: #71685f;
+    }
+
+    .email-hint {
+      color: #b66a68;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px;
+      font-style: italic;
+      margin: 10px 0 5px;
+      line-height: 1.4;
+    }
+
+    .privacy {
+      color: #81796e;
+      font-size: 10px;
+      line-height: 1.7;
+      margin-top: 12px;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 30px;
+      padding: 18px 12px;
+      background: var(--wine);
+      color: #f1e5d3;
+      border: 1px solid #a15b57;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    button:hover {
+      background: #8b2932;
+      letter-spacing: 4px;
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    #status {
+      display: none;
+      text-align: center;
+      margin-top: 20px;
+      color: var(--gold);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px;
+      line-height: 1.5;
+    }
+
+    .x-section {
+      text-align: center;
+      padding: 55px 15px;
+    }
+
+    .x-section h2 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .x-section p {
+      color: var(--muted);
+      font-size: 11px;
+      margin-bottom: 22px;
+      line-height: 1.8;
+    }
+
+    .x-link {
+      display: inline-block;
+      color: var(--gold);
+      border: 1px solid var(--line);
+      padding: 13px 27px;
+      text-decoration: none;
+      font-size: 10px;
+      letter-spacing: 2px;
+      transition: .3s;
+    }
+
+    .x-link:hover {
+      background: var(--wine);
+      color: white;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 35px 10px 30px;
+      text-align: center;
+    }
+
+    .quote-label {
+      color: var(--gold);
+      font-size: 9px;
+      letter-spacing: 3px;
+      margin-bottom: 20px;
+    }
+
+    .quote {
+      font-size: clamp(20px, 4vw, 28px);
+      font-style: italic;
+      line-height: 1.4;
+      max-width: 650px;
+      margin: auto;
+      color: var(--cream);
+    }
+
+    .author {
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: 2px;
+      margin-top: 16px;
+      text-transform: uppercase;
+    }
+
+    .copyright {
+      color: #71685f;
+      font-size: 9px;
+      letter-spacing: 1px;
+      margin-top: 35px;
+      line-height: 2;
+    }
+
+    .bottom-symbol {
+      color: var(--red);
+      font-size: 23px;
+      margin-top: 15px;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding-top: 35px;
+      }
+
+      .topline {
+        font-size: 8px;
+        letter-spacing: 2px;
+      }
+
+      .manifesto {
+        font-size: 19px;
+      }
+
+      .form-title {
+        font-size: 29px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="page">
+
+    <header>
+      <div class="topline">
+        Departamento de descontento y otras insolencias
+      </div>
+
+      <div class="snake" aria-label="Símbolo de la serpiente">
+  🐍
+</div>
+
+      <h1>
+        Central de
+        <span>Reclamos</span>
+        Bárbaros
+      </h1>
+
+      <p class="subtitle">
+        Independencia · Insolencia · Libre expresión
+      </p>
+
+      <p class="motto">
+        Noli me tangere.
+      </p>
+
+      <div class="ornament">✦</div>
+
+      <p class="manifesto">
+        Un espacio para los inconformes, los insolentes y
+        los que todavía conservan la desagradable costumbre
+        de <strong>pensar por cuenta propia.</strong>
+        <br><br>
+        Acá podés quejarte, confesar, provocar o simplemente
+        dejar constancia de tu descontento.
+        La libertad de expresión no necesita permiso.
+      </p>
+    </header>
+
+    <section class="form-panel">
+
+      <h2 class="form-title">A ver, contame.</h2>
+
+      <p class="form-description">
+        ¿Qué te anda molestando?<br>
+        ¿Tenés algo que decirme? Este es tu momento.
+      </p>
+
+      <form id="complaint-form"
+        action="https://formspree.io/f/xjyrjkvz"
+        method="POST">
+
+        <label for="message">
+          Tu reclamo, confesión o insolencia
+        </label>
+
+        <textarea
+          id="message"
+          name="message"
+          placeholder="Desahogate. Prometo no interrumpirte..."
+          required
+          minlength="3"
+          maxlength="5000"></textarea>
+
+        <label for="email">
+          Correo electrónico (opcional)
+        </label>
+
+        <p class="email-hint">
+          Dejá tu correo si no sos un cagón.
+          Capaz hasta me dan ganas de contestarte.
+        </p>
+
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="Tu dirección de correo...">
+
+        <p class="privacy">
+          Podés mantenerte en el anonimato.
+          No hace falta que dejes tu nombre ni tu correo.
+          El servicio que procesa el formulario puede
+          recopilar datos técnicos de la conexión.
+        </p>
+
+        <input type="hidden" name="_subject"
+          value="Nuevo reclamo - Central de Reclamos Bárbaros">
+
+        <input type="text" name="_gotcha"
+          style="display:none">
+
+        <button type="submit" id="submit-button">
+          MANDAR MI RECLAMO
+        </button>
+
+        <div id="status" role="status" aria-live="polite"></div>
+
+      </form>
+    </section>
+
+    <section class="x-section">
+
+      <div class="ornament">✦</div>
+
+      <h2>¿Querés encontrarme?</h2>
+
+      <p>
+        Las puertas de esta institución están abiertas.
+        Mi paciencia, no necesariamente.
+      </p>
+
+      <!-- REEMPLAZÁ EL ENLACE POR TU PERFIL DE X -->
+      <a
+        class="x-link"
+        href="https://x.com/truebarbaric"
+        target="_blank"
+        rel="noopener noreferrer">
+        SEGUIME EN X ↗
+      </a>
+
+    </section>
+
+    <footer>
+
+      <p class="quote-label">
+        FRAGMENTOS PARA ESPÍRITUS INDOMABLES
+      </p>
+
+      <p class="quote" id="quote">
+        La libertad no se mendiga.
+      </p>
+
+      <p class="author" id="author">
+        — Una reflexión cualquiera
+      </p>
+
+      <div class="copyright">
+        CENTRAL DE RECLAMOS BÁRBAROS<br>
+        LA LIBERTAD NO SOLICITA AUTORIZACIÓN.
+      </div>
+
+      <div class="bottom-symbol">☠</div>
+
+      <p class="copyright">
+        DON'T TREAD ON ME.
+      </p>
+
+    </footer>
+
+  </main>
+
+  <script>
+    // FRASES ALEATORIAS DEL PIE DE PÁGINA
+
+    const quotes = [
+      {
+        text: "El Estado es la gran ficción a través de la cual todo el mundo se esfuerza por vivir a expensas de todo el mundo.",
+        author: "Frédéric Bastiat — El Estado (1848)"
+      },
+      {
+        text: "No es de la benevolencia del carnicero, del cervecero o del panadero de donde esperamos nuestra cena, sino de su propio interés.",
+        author: "Adam Smith — La riqueza de las naciones (1776)"
+      },
+      {
+        text: "Donde no hay ley, no hay libertad.",
+        author: "John Locke — Segundo tratado sobre el gobierno civil (1690)"
+      },
+      {
+        text: "La curiosa tarea de la economía es demostrar a los hombres lo poco que realmente saben sobre lo que imaginan poder diseñar.",
+        author: "Friedrich Hayek — La fatal arrogancia (1988)"
+      }
+    ];
+
+    const randomIndex = Math.floor(Math.random() * quotes.length);
+
+    document.getElementById("quote").textContent =
+      "«" + quotes[randomIndex].text + "»";
+
+    document.getElementById("author").textContent =
+      "— " + quotes[randomIndex].author;
+
+
+    // ENVÍO DEL FORMULARIO
+
+    const form = document.getElementById("complaint-form");
+    const button = document.getElementById("submit-button");
+    const status = document.getElementById("status");
+
+    form.addEventListener("submit", async function(event) {
+
+      event.preventDefault();
+
+      button.disabled = true;
+      button.textContent = "ENVIANDO...";
+      status.style.display = "block";
+      status.textContent = "Tu insolencia está siendo procesada...";
+
+      try {
+
+        const response = await fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+          headers: {
+            "Accept": "application/json"
+          }
+        });
+
+        if (response.ok) {
+
+          form.reset();
+
+          status.textContent =
+            "Tu reclamo ha sido recibido y archivado. " +
+            "No confundas recepción con promesa de respuesta.";
+
+        } else {
+
+          status.textContent =
+            "Hubo un inconveniente. Intentá nuevamente en un momento.";
+
+        }
+
+      } catch (error) {
+
+        status.textContent =
+          "No pudimos enviar tu reclamo. Revisá tu conexión e intentá otra vez.";
+
+      }
+
+      button.disabled = false;
+      button.textContent = "MANDAR MI RECLAMO";
+
+    });
+
+  </script>
+
+</body>
+</html>
