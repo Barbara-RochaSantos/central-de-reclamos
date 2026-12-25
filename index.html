@@ -59,19 +59,31 @@
       text-transform: uppercase;
     }
 
-    .snake {
-      width: 115px;
-      height: 115px;
-      margin: 25px auto 15px;
-      border: 1px solid var(--line);
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      color: var(--gold);
-      font-size: 66px;
-      background: rgba(0,0,0,.18);
-      filter: grayscale(1) sepia(1) saturate(2) hue-rotate(350deg);
-    }
+    .snake-container {
+  width: 230px;
+  max-width: 75%;
+  margin: 20px auto 15px;
+  position: relative;
+  animation: snakeReveal 1.4s ease both;
+}
+
+.snake-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 0 15px rgba(184,154,98,.22));
+}
+
+@keyframes snakeReveal {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
 
     h1, h2, .quote {
       font-family: 'Cormorant Garamond', serif;
@@ -140,12 +152,97 @@
       font-weight: 600;
     }
 
-    .form-panel {
-      background: linear-gradient(145deg, #211c19, #151311);
-      border: 1px solid var(--line);
-      padding: clamp(22px, 5vw, 48px);
-      box-shadow: 0 20px 70px rgba(0,0,0,.3);
-    }
+    
+.form-panel {
+  position: relative;
+  background:
+    radial-gradient(ellipse at top, rgba(125,78,43,.13), transparent 65%),
+    linear-gradient(145deg, #211c19, #100e0d);
+  border: 1px solid #927443;
+  outline: 1px solid rgba(184,154,98,.22);
+  outline-offset: 6px;
+  padding: clamp(25px, 5vw, 52px);
+  box-shadow:
+    0 20px 70px rgba(0,0,0,.5),
+    inset 0 0 35px rgba(184,154,98,.035);
+  animation: formReveal 1s ease both;
+}
+
+.form-panel::before,
+.form-panel::after {
+  position: absolute;
+  color: var(--gold);
+  font-size: 23px;
+  pointer-events: none;
+}
+
+.form-panel::before {
+  content: "❧";
+  top: 8px;
+  left: 12px;
+}
+
+.form-panel::after {
+  content: "❧";
+  bottom: 8px;
+  right: 12px;
+  transform: rotate(180deg);
+}
+
+.form-title {
+  text-align: center;
+  font-size: 38px;
+  margin-bottom: 10px;
+  color: var(--cream);
+  text-shadow: 0 0 20px rgba(184,154,98,.15);
+}
+
+input, textarea {
+  border: 1px solid #80663e;
+  border-radius: 3px;
+  transition: border .3s, box-shadow .3s, background .3s;
+}
+
+input:focus, textarea:focus {
+  border-color: #d2ae69;
+  box-shadow: 0 0 12px rgba(184,154,98,.18);
+  background: #17120f;
+}
+
+button {
+  border: 1px solid #c09a54;
+  box-shadow: 0 0 15px rgba(101,30,39,.2);
+  position: relative;
+  overflow: hidden;
+}
+
+button:hover {
+  box-shadow: 0 0 25px rgba(157,52,56,.35);
+  transform: translateY(-2px);
+}
+
+@keyframes formReveal {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .form-panel,
+  .snake-container {
+    animation: none;
+  }
+
+  button {
+    transition: none;
+  }
+}
+
 
     .form-title {
       text-align: center;
@@ -355,9 +452,10 @@
         Departamento de descontento y otras insolencias
       </div>
 
-      <div class="snake" aria-label="Símbolo de la serpiente">
-  🐍
-</div>
+      <img
+  src="download.png"
+  class="snake-image"
+  alt="Cascabel: símbolo de independencia y resistencia">
 
       <h1>
         Central de
@@ -376,13 +474,34 @@
       <div class="ornament">✦</div>
 
       <p class="manifesto">
-        Un espacio para los inconformes, los insolentes y
-        los que todavía conservan la desagradable costumbre
-        de <strong>pensar por cuenta propia.</strong>
-        <br><br>
-        Acá podés quejarte, confesar, provocar o simplemente
-        dejar constancia de tu descontento.
-        La libertad de expresión no necesita permiso.
+       
+<p class="manifesto">
+  No vinimos a pedir permiso. Vinimos a incomodar.
+
+  <br><br>
+
+  Creemos en la libertad individual, en el derecho
+  a disponer de lo propio y en la dignidad de quienes
+  se niegan a obedecer por simple costumbre.
+
+  <br><br>
+
+  Ninguna autoridad es infalible. Ningún poder
+  debería ser ilimitado. Y ninguna persona necesita
+  justificar su deseo de vivir sin tutelas.
+
+  <br><br>
+
+  <strong>
+    Quejarse también es un acto de libertad.
+  </strong>
+</p>
+      <div class="ornament">✦</div>
+
+<p class="motto">
+  LA LIBERTAD NO SE NEGOCIA.
+</p>
+
       </p>
     </header>
 
